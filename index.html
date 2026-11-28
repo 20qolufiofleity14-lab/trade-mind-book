@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>トレーダーのメンタル教本</title>
+<meta name="theme-color" content="#f4eee2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="メンタル教本">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4eee2;--paper2:#ebe3d3;--card:#fbf8f1;--ink:#2b261e;--ink2:#5d5548;--ink3:#8a8070;
+  --line:#d9cfbc;--acc:#a8741a;--acc2:#7d5510;--accbg:#f3e4c4;--q:#2f5a6b;--qbg:#e3ecee;--p:#4d6b33;--pbg:#e7ecd9;
+  --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--title:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#16140f;--paper2:#1e1b15;--card:#1f1c16;--ink:#e9e2d3;--ink2:#bdb3a1;--ink3:#8c8373;
+  --line:#3a342a;--acc:#d6a54a;--acc2:#e8bd6a;--accbg:#2e2614;--q:#8fc0d2;--qbg:#18262b;--p:#a9c785;--pbg:#1d2416;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.95;letter-spacing:.02em}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.back{font-family:var(--sans);font-size:13px;font-weight:700;text-decoration:none;color:#f5d58a;background:#14130f;border:1px solid #6b5420;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.back:active{transform:scale(.97)}
+.home{font-family:var(--sans);font-size:13px;color:var(--ink2);text-decoration:none;padding:7px 4px}
+main{max-width:680px;margin:0 auto;padding:0 20px calc(env(safe-area-inset-bottom) + 60px)}
+/* cover */
+.cover{text-align:center;padding:44px 0 30px;border-bottom:1px solid var(--line)}
+.cover .kicker{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--acc);font-weight:700}
+.cover h1{font-family:var(--title);font-weight:800;font-size:34px;line-height:1.35;margin:14px 0 10px;letter-spacing:.06em}
+.cover .sub{font-size:14px;color:var(--ink2);line-height:1.8;margin:0 auto;max-width:26em}
+.cover .meta{font-family:var(--sans);font-size:12px;color:var(--ink3);margin-top:16px}
+.orn{display:block;margin:18px auto 0;width:70px;height:10px;color:var(--acc)}
+.ichigen{margin:28px 0 8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:4px;padding:16px 18px}
+.ichigen .k{font-family:var(--sans);font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.12em}
+.ichigen p{margin:6px 0 0;font-family:var(--title);font-weight:700;font-size:17.5px;line-height:1.8}
+.progress{font-family:var(--sans);font-size:12px;color:var(--ink3);margin:22px 0 0;display:flex;align-items:center;gap:10px}
+.progress .track{flex:1;height:4px;background:var(--paper2);border-radius:4px;overflow:hidden}
+.progress .fill{height:100%;background:var(--acc);border-radius:4px;transition:width .4s}
+h2.toc-h{font-family:var(--title);font-size:15px;letter-spacing:.3em;text-align:center;color:var(--ink2);margin:36px 0 6px;font-weight:700}
+.part{margin-top:26px}
+.part-h{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.part-h .pl{font-family:var(--sans);font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.1em}
+.part-h .pn{font-family:var(--title);font-size:22px;font-weight:800}
+.part-h .pd{font-size:12.5px;color:var(--ink3);margin-left:auto;text-align:right;line-height:1.5}
+.toc{list-style:none;margin:0;padding:0}
+.toc a{display:grid;grid-template-columns:44px 1fr 22px;gap:4px;align-items:start;text-decoration:none;padding:14px 2px;border-bottom:1px dotted var(--line)}
+.toc .no{font-family:var(--title);font-size:13px;color:var(--acc);font-weight:700;padding-top:3px}
+.toc .t{font-family:var(--title);font-size:17.5px;font-weight:700;line-height:1.5}
+.toc .g{display:block;font-size:13px;color:var(--ink2);line-height:1.7;margin-top:3px;font-family:var(--serif);font-weight:400}
+.toc .ck{font-family:var(--sans);font-size:14px;color:var(--p);padding-top:3px;text-align:right}
+.toc.app a{grid-template-columns:44px 1fr 22px}
+/* chapter */
+.ch-head{padding:38px 0 8px;text-align:center}
+.ch-head .pl{font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;color:var(--acc);font-weight:700}
+.ch-head .cn{font-family:var(--title);font-size:14px;color:var(--ink2);margin-top:14px}
+.ch-head h1{font-family:var(--title);font-weight:800;font-size:27px;line-height:1.45;margin:4px 0 0;letter-spacing:.04em}
+.goal{margin:24px 0 10px;padding:14px 16px;background:var(--accbg);border-radius:4px}
+.goal .k{font-family:var(--sans);font-size:11px;font-weight:700;color:var(--acc2);letter-spacing:.1em}
+.goal p{margin:4px 0 0;font-weight:600;line-height:1.8}
+article p{margin:1.1em 0}
+article p.small{font-size:13.5px;color:var(--ink3)}
+article h3{font-family:var(--title);font-size:19px;font-weight:800;margin:2em 0 .4em;padding-left:12px;border-left:3px solid var(--acc);line-height:1.5}
+article ol,article ul{padding-left:1.5em;margin:1em 0}
+article li{margin:.55em 0}
+article ol>li::marker{font-family:var(--title);font-weight:800;color:var(--acc)}
+article ul>li::marker{color:var(--acc)}
+article li.big{margin:1.4em 0}
+article li .lt{font-family:var(--title);font-weight:800;font-size:18px;line-height:1.6}
+article li .who{font-family:var(--sans);font-size:12px;color:var(--ink3);margin-left:6px;font-weight:400}
+article li ul{margin:.3em 0 0}
+article li ul li{font-size:16px;color:var(--ink)}
+article b,article strong{font-weight:600;background:linear-gradient(transparent 62%,var(--accbg) 62%)}
+.add{font-family:var(--sans);font-size:11px;color:var(--acc2);white-space:nowrap}
+.note{background:var(--card);border:1px solid var(--line);padding:14px 16px;border-radius:4px;font-size:15.5px}
+.tbl{overflow-x:auto;margin:1.2em 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-family:var(--sans);font-size:12px;color:var(--ink2);border-bottom:1.5px solid var(--ink)}
+td:first-child{font-weight:600;min-width:5.5em}
+.end{margin:44px 0 0;padding-top:22px;border-top:1px solid var(--ink);position:relative}
+.end::before{content:"章末";position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 12px;font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--ink3)}
+.box{border-radius:6px;padding:16px 18px;margin:14px 0}
+.box .k{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.08em;display:flex;align-items:center;gap:6px}
+.box p{margin:8px 0 0;font-size:16.5px;line-height:1.85}
+.box.q{background:var(--qbg);color:var(--ink)}.box.q .k{color:var(--q)}
+.box.pr{background:var(--pbg)}.box.pr .k{color:var(--p)}
+.box textarea{width:100%;margin-top:12px;min-height:84px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;padding:10px;font:15px/1.7 var(--serif);resize:vertical}
+.box .hint{font-family:var(--sans);font-size:11px;color:var(--ink3);margin-top:4px}
+.readbtn{display:block;width:100%;margin:26px 0 0;padding:14px;border-radius:999px;border:1.5px solid var(--acc);background:transparent;color:var(--acc2);font:700 15px var(--sans);cursor:pointer}
+.readbtn.done{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--card);min-height:60px}
+.pager a.n{text-align:right}
+.pager .d{font-family:var(--sans);font-size:11px;color:var(--ink3)}
+.pager .tt{font-family:var(--title);font-weight:700;font-size:14.5px;line-height:1.45}
+.pager .empty{visibility:hidden}
+/* appendix */
+.check{list-style:none;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dotted var(--line)}
+.check input{width:20px;height:20px;margin-top:6px;accent-color:var(--acc);flex:none}
+.mantra{list-style:none;padding:0;margin:1em 0}
+.mantra li{font-family:var(--title);font-weight:700;font-size:18px;padding:10px 0 10px 22px;position:relative;border-bottom:1px dotted var(--line)}
+.mantra li::before{content:"「";position:absolute;left:0;color:var(--acc)}
+.vid{padding:14px 0;border-bottom:1px dotted var(--line)}
+.vid .top{display:flex;gap:8px;align-items:center;font-family:var(--sans);font-size:12px;color:var(--ink3)}
+.vid .v{font-weight:800;padding:1px 8px;border-radius:999px;background:var(--paper2);color:var(--ink2)}
+.vid .v.hi{background:var(--accbg);color:var(--acc2)}
+.vid a{font-family:var(--title);font-weight:700;font-size:16px;line-height:1.55;display:block;margin:4px 0;text-decoration-color:var(--line);text-underline-offset:3px}
+.vid .tm{font-size:13.5px;color:var(--ink2);line-height:1.7}
+.log li{font-size:15px}
+.foot{margin-top:50px;text-align:center;font-family:var(--sans);font-size:11.5px;color:var(--ink3)}
+.loading{padding:80px 0;text-align:center;color:var(--ink3);font-family:var(--sans)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" id="back" href="https://20qolufiofleity14-lab.github.io/fxfeedback/">← COCKPIT LOGに戻る</a>
+  <a class="home" href="#/">目次</a>
+</header>
+<main id="app"><div class="loading">読み込み中…</div></main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('tmb:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('tmb:'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// inline: **bold**, [text](url), （MM/DD追加…） tag
+const inl=s=>esc(s)
+  .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+  .replace(/（(\d{1,2}\/\d{1,2}追加[^）]*)）/g,'<span class="add">（$1）</span>');
+const ORN='<svg class="orn" viewBox="0 0 70 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h28M42 5h28"/><path d="M35 1l4 4-4 4-4-4z" fill="currentColor"/></svg>';
+let B,S,CH=[];
+const read=()=>store.get('read',{});
+function chapterNo(id){return CH.findIndex(c=>c.id===id)+1}
+
+function blocks(bs){return bs.map(b=>{
+  if(b.type==='p')return `<p${b.small?' class="small"':''}>${inl(b.text)}</p>`;
+  if(b.type==='h')return `<h3>${inl(b.text)}</h3>`;
+  if(b.type==='note')return `<div class="note">${inl(b.text)}</div>`;
+  if(b.type==='table')return `<div class="tbl"><table><thead><tr>${b.head.map(h=>`<th>${inl(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if(b.type==='list'){const tag=b.ordered?'ol':'ul';
+    return `<${tag}>${b.items.map(it=>{
+      if(typeof it==='string')return `<li>${inl(it)}</li>`;
+      const big=!!(it.title&&(it.sub||b.ordered));
+      let h='';
+      if(it.title)h+=`<span class="lt">${inl(it.title)}</span>${it.who?`<span class="who">（${esc(it.who)}）</span>`:''}${it.text?(big?'<br>':'：')+inl(it.text):''}`;
+      else h+=inl(it.text);
+      if(it.sub)h+=`<ul>${it.sub.map(s=>`<li>${inl(s)}</li>`).join('')}</ul>`;
+      return `<li${big?' class="big"':''}>${h}</li>`}).join('')}</${tag}>`}
+  return ''}).join('')}
+
+function viewHome(){
+  const r=read(),done=CH.filter(c=>r[c.id]).length;
+  let h=`<section class="cover"><div class="kicker">MENTAL HANDBOOK FOR TRADERS</div><h1>${esc(B.title).replace("の","の<br>")}</h1><p class="sub">${esc(B.subtitle)}</p>${ORN}<div class="meta">${esc(B.owner)} 専用 ・ 最終更新 ${esc(B.updated)}</div></section>`;
+  if(B.ichigen)h+=`<div class="ichigen"><div class="k">今週のメンタルの一言（${esc(B.ichigen.date)}）</div><p>${inl(B.ichigen.text)}</p></div>`;
+  h+=`<div class="progress"><span>読んだ章 ${done}/${CH.length}</span><div class="track"><div class="fill" style="width:${CH.length?done/CH.length*100:0}%"></div></div></div>`;
+  h+=`<h2 class="toc-h">目　次</h2>`;
+  h+=`<ul class="toc app" style="margin-top:8px"><li><a href="#/a/intro"><span class="no">序</span><span class="t">この本の使い方</span><span></span></a></li></ul>`;
+  B.parts.forEach(p=>{
+    h+=`<section class="part"><div class="part-h"><span class="pl">${esc(p.label)}</span><span class="pn">${esc(p.name)}</span><span class="pd">${esc(p.desc)}</span></div><ul class="toc">`;
+    p.chapters.forEach(c=>{h+=`<li><a href="#/c/${c.id}"><span class="no">第${chapterNo(c.id)}章</span><span class="t">${esc(c.title)}<span class="g">${inl(c.goal)}</span></span><span class="ck">${r[c.id]?'✓':''}</span></a></li>`});
+    h+=`</ul></section>`});
+  h+=`<section class="part"><div class="part-h"><span class="pl">付録</span><span class="pn">道具</span><span class="pd">週末と毎日に使う</span></div><ul class="toc app">
+    <li><a href="#/a/check"><span class="no">A</span><span class="t">実践チェックリストと合言葉<span class="g">週末に5分。今週守ること1つを決める</span></span><span></span></a></li>
+    <li><a href="#/a/sources"><span class="no">B</span><span class="t">出典動画と見るべき時刻<span class="g">${S.videos.length}本・新しい順</span></span><span></span></a></li>
+    <li><a href="#/a/log"><span class="no">C</span><span class="t">更新ログ</span><span></span></a></li></ul></section>`;
+  h+=`<div class="foot">2週に1回、新しい動画の話を足し、要らん話を削って磨いていく本。</div>`;
+  return h}
+
+function viewChapter(id){
+  const i=CH.findIndex(c=>c.id===id);if(i<0)return viewHome();
+  const c=CH[i],p=c._part,r=read(),memo=store.get('memo:'+id,'');
+  const prev=CH[i-1],next=CH[i+1];
+  return `<div class="ch-head"><div class="pl">${esc(p.label)}　${esc(p.name)}</div><div class="cn">第${i+1}章</div><h1>${esc(c.title)}</h1>${ORN}</div>
+  <div class="goal"><div class="k">この章で身につけること</div><p>${inl(c.goal)}</p></div>
+  <article>${blocks(c.blocks)}</article>
+  <section class="end">
+    ${c.question?`<div class="box q"><div class="k">🪞 自分への問い</div><p>${inl(c.question)}</p><textarea id="memo" placeholder="ここに書いてみる（この端末だけに保存）">${esc(memo)}</textarea><div class="hint" id="memoHint">書いた内容はこの端末にだけ残る</div></div>`:''}
+    ${c.practice?`<div class="box pr"><div class="k">🏃 今週の練習</div><p>${inl(c.practice)}</p></div>`:''}
+  </section>
+  <button class="readbtn${r[id]?' done':''}" id="readBtn">${r[id]?'✓ 読んだ':'この章を読んだ'}</button>
+  <nav class="pager">${prev?`<a href="#/c/${prev.id}"><div class="d">← 第${i}章</div><div class="tt">${esc(prev.title)}</div></a>`:`<a href="#/"><div class="d">← 目次</div><div class="tt">目次に戻る</div></a>`}
+  ${next?`<a class="n" href="#/c/${next.id}"><div class="d">第${i+2}章 →</div><div class="tt">${esc(next.title)}</div></a>`:`<a class="n" href="#/a/check"><div class="d">付録 →</div><div class="tt">実践チェックリスト</div></a>`}</nav>`}
+
+function viewApp(k){
+  const head=(t,sub)=>`<div class="ch-head"><div class="pl">${sub}</div><h1 style="margin-top:12px">${esc(t)}</h1>${ORN}</div>`;
+  if(k==='intro')return head('この本の使い方','序')+`<article>${B.intro.map(t=>`<p>${inl(t)}</p>`).join('')}
+    <h3>構成</h3><ul>${B.parts.map(p=>`<li><b>${esc(p.label)} ${esc(p.name)}</b>：${esc(p.desc)}</li>`).join('')}</ul>
+    <p>各章は「この章で身につけること」から始まり、章末に「自分への問い」と「今週の練習」がある。</p></article>
+    <nav class="pager"><a href="#/"><div class="d">← 目次</div><div class="tt">目次</div></a><a class="n" href="#/c/${CH[0].id}"><div class="d">第1章 →</div><div class="tt">${esc(CH[0].title)}</div></a></nav>`;
+  if(k==='check'){const C=B.checklist,st=store.get('check',{}),wk=weekKey();const done=st.week===wk?st.v||[]:[];
+    return head('実践チェックリストと合言葉','付録 A')+`<article><p>${inl(C.lead)}</p><h3>週末にやること</h3>
+    <ul class="check">${C.weekend.map((t,i)=>`<li><input type="checkbox" data-i="${i}"${done.includes(i)?' checked':''}><span>${inl(t)}</span></li>`).join('')}</ul>
+    <p class="small">チェックは週ごとにリセットされる（この端末だけに保存）。</p>
+    <h3>毎日の合言葉</h3><ul class="mantra">${C.mantras.map(m=>`<li>${inl(m)}」</li>`).join('')}</ul></article>`}
+  if(k==='sources')return head('出典動画と見るべき時刻','付録 B')+`<article><p class="small">${inl(S.note)}</p>${S.videos.map(v=>`<div class="vid"><div class="top"><span>${esc(v.date)}</span><span class="v${v.value==='高'?' hi':''}">見る価値 ${esc(v.value)}</span></div><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a><div class="tm">${inl(v.times)}</div></div>`).join('')}
+    ${S.unread?`<p class="small">${inl(S.unread)}</p>`:''}</article>`;
+  if(k==='log')return head('更新ログ','付録 C')+`<article><ul class="log">${S.log.map(l=>`<li><b>${esc(l.date)}</b>：${inl(l.text)}</li>`).join('')}</ul></article>`;
+  return viewHome()}
+
+function weekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)}
+
+function route(){
+  const h=location.hash.replace(/^#\/?/,'').split('/');let html;
+  if(h[0]==='c')html=viewChapter(h[1]);else if(h[0]==='a')html=viewApp(h[1]);else html=viewHome();
+  $('#app').innerHTML=html;window.scrollTo(0,0);
+  const rb=$('#readBtn');if(rb)rb.onclick=()=>{const r=read(),id=h[1];r[id]=!r[id];store.set('read',r);rb.classList.toggle('done',!!r[id]);rb.textContent=r[id]?'✓ 読んだ':'この章を読んだ'};
+  const m=$('#memo');if(m){let t;m.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{store.set('memo:'+h[1],m.value);$('#memoHint').textContent='保存した'},400)}}
+  document.querySelectorAll('.check input').forEach(cb=>cb.onchange=()=>{const v=[...document.querySelectorAll('.check input')].filter(x=>x.checked).map(x=>+x.dataset.i);store.set('check',{week:weekKey(),v})});
+  const c=CH.find(c=>c.id===h[1]);document.title=(c?c.title+'｜':'')+B.title}
+
+Promise.all([fetch('data/book.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/sources.json',{cache:'no-cache'}).then(r=>r.json())])
+.then(([b,s])=>{B=b;S=s;CH=[];B.parts.forEach(p=>p.chapters.forEach(c=>{c._part=p;CH.push(c)}));if(B.cockpitUrl)$('#back').href=B.cockpitUrl;window.addEventListener('hashchange',route);route()})
+.catch(e=>{$('#app').innerHTML='<div class="loading">読み込めませんでした。通信を確認して、もう一度開いてください。</div>'});
+})();
+</script>
+</body>
+</html>
